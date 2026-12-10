@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<ExtensionManifest
+Version="6.0"
+ExtensionBundleId="com.kyoushvi.presets"
+ExtensionBundleVersion="0.3.0"
+ExtensionBundleName="KyoushviPresets"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+>
+<ExtensionList>
+  <Extension Id="com.kyoushvi.presets.main" Version="0.3.0" />
+</ExtensionList>
+<ExecutionEnvironment>
+  <HostList>
+    <Host Name="AEFT" Version="[24.0,99.9]" />
+  </HostList>
+  <LocaleList>
+    <Locale Code="All" />
+  </LocaleList>
+  <RequiredRuntimeList>
+    <RequiredRuntime Name="CSXS" Version="11.0" />
+  </RequiredRuntimeList>
+</ExecutionEnvironment>
+<DispatchInfoList>
+  <Extension Id="com.kyoushvi.presets.main">
+    <DispatchInfo>
+      <Resources>
+        <MainPath>./main/index.html</MainPath>
+        <CEFCommandLine>
+          <Parameter>--v=0</Parameter>
+          <Parameter>--enable-nodejs</Parameter>
+          <Parameter>--mixed-context</Parameter>
+        </CEFCommandLine>
+      </Resources>
+      <Lifecycle>
+        <AutoVisible>true</AutoVisible>
+      </Lifecycle>
+      <UI>
+        <Type>Panel</Type>
+        <Menu>KyoushviPresets</Menu>
+        <Geometry>
+          <Size>
+            <Width>320</Width>
+            <Height>600</Height>
+          </Size>
+          <MinSize>
+            <Width>260</Width>
+            <Height>360</Height>
+          </MinSize>
+        </Geometry>
+        <Icons>
+          <Icon Type="Normal">./icons/icon-light.png</Icon>
+          <Icon Type="DarkNormal">./icons/icon-dark.png</Icon>
+          <Icon Type="RollOver">./icons/icon-light-hover.png</Icon>
+          <Icon Type="DarkRollOver">./icons/icon-dark-hover.png</Icon>
+        </Icons>
+      </UI>
+    </DispatchInfo>
+  </Extension>
+</DispatchInfoList>
+</ExtensionManifest>
