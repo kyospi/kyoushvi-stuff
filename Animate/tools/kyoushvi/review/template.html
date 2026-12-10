@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animate Visual Review — __TITLE__</title>
+<style>
+  :root {
+    --bg: #15171c;
+    --panel: #1d2028;
+    --border: #2e3340;
+    --text: #e8ecf2;
+    --muted: #9aa3b2;
+    --pass: #22c55e;
+    --fail: #ef4444;
+    --warn: #f59e0b;
+    --accent: #60a5fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #101217;
+    border-bottom: 1px solid var(--border);
+  }
+  .title-block { display: flex; align-items: center; gap: 8px; margin-right: auto; }
+  .title-block h1 { margin: 0; font-size: 15px; font-weight: 600; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .badge-pass { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+  .badge-fail { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+  .badge-warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+  .badge-info { background: rgba(96, 165, 250, 0.16); color: #bfdbfe; border: 1px solid rgba(96, 165, 250, 0.4); }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-right: auto; }
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #252934;
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  button:hover { border-color: var(--accent); }
+  button.tab-active { background: #263959; border-color: var(--accent); color: #fff; }
+  button.btn-approve { border-color: rgba(34, 197, 94, 0.55); }
+  button.btn-approve.selected { background: #166534; color: #fff; border-color: #22c55e; }
+  button.btn-reject { border-color: rgba(239, 68, 68, 0.55); }
+  button.btn-reject.selected { background: #991b1b; color: #fff; border-color: #ef4444; }
+  input.note-input {
+    background: #12141a;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 6px;
+    width: 220px;
+    font-size: 12px;
+  }
+
+  main { padding: 10px 14px 18px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+  @media (max-width: 1020px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .card-title { font-weight: 600; font-size: 14px; }
+  .metrics-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .metric-pill {
+    background: #14161c;
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .contact-wrap {
+    position: relative;
+    background: #0d0f13;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .contact-wrap img {
+    display: block;
+    width: 100%;
+    max-height: 215px;
+    object-fit: contain;
+    cursor: zoom-in;
+  }
+  .media-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .video-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .video-box {
+    background: #0d0f13;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px;
+    text-align: center;
+  }
+  .video-box video {
+    width: 100%;
+    max-height: 270px;
+    background: #000;
+    border-radius: 4px;
+    display: block;
+  }
+  .missing-media {
+    padding: 28px 8px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 2px;
+  }
+  .save-status { font-size: 11px; color: var(--muted); }
+  .banner {
+    margin: 8px 14px 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+  .banner-warn { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: #fde68a; }
+  .banner-fail { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
+
+  #lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.88);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 96vw; max-height: 94vh; border: 1px solid var(--border); border-radius: 6px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="title-block">
+    <h1>Visual Review: <span id="changeName"></span></h1>
+    <span id="gateBadge" class="badge"></span>
+    <span id="baselineBadge" class="badge"></span>
+    <span id="metaLine" class="meta"></span>
+  </div>
+  <button id="playAllBtn" type="button">Play all 3s</button>
+  <button id="overallApprove" class="btn-approve" type="button">Approve Pack</button>
+  <button id="overallReject" class="btn-reject" type="button">Reject Pack</button>
+</header>
+
+<div id="bannerSlot"></div>
+
+<section class="toolbar">
+  <div id="featureTabs" class="tabs"></div>
+  <input id="noteInput" class="note-input" type="text" placeholder="Short note for decision.json...">
+  <button id="featApprove" class="btn-approve" type="button">Approve Feature</button>
+  <button id="featReject" class="btn-reject" type="button">Reject Feature</button>
+  <button id="saveJsonBtn" type="button">Save decision.json</button>
+  <span id="saveStatus" class="save-status">Not saved yet</span>
+</section>
+
+<main>
+  <div id="cardGrid" class="grid"></div>
+</main>
+
+<div id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" alt="Zoomed contact sheet">
+</div>
+
+<script>
+const REPORT = __REPORT_JSON__;
+const INITIAL_DECISION = __DECISION_JSON__;
+const STORAGE_KEY = "animate_review_decision::" + (REPORT.change || "pack");
+
+let activeFeature = (REPORT.features && REPORT.features[0]) || "look";
+let state = INITIAL_DECISION || loadStored() || {
+  schema: 1,
+  change: REPORT.change || "pack",
+  overall: "pending",
+  features: {},
+  characters: {},
+  reviewer: "Kyoushvi",
+  note: "",
+  updated_at: null
+};
+
+function loadStored() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (_err) {
+    return null;
+  }
+}
+
+function pct(v) {
+  return (typeof v === "number") ? (v * 100).toFixed(1) + "%" : "-";
+}
+
+function num(v, digits) {
+  return (typeof v === "number") ? v.toFixed(digits) : "-";
+}
+
+function esc(text) {
+  return String(text || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function renderHeader() {
+  document.getElementById("changeName").textContent = REPORT.change || "pack";
+  const git = REPORT.git || {};
+  document.getElementById("metaLine").textContent =
+    (git.short ? "commit " + git.short : "") +
+    (REPORT.blender_version ? " · Blender " + REPORT.blender_version : "");
+
+  const gate = document.getElementById("gateBadge");
+  if (REPORT.pixel_gate_passed) {
+    gate.className = "badge badge-pass";
+    gate.textContent = "Pixel Gate: PASS";
+  } else {
+    gate.className = "badge badge-fail";
+    gate.textContent = "Pixel Gate: FAIL";
+  }
+
+  const base = REPORT.baseline || {};
+  const baseEl = document.getElementById("baselineBadge");
+  if (base.signed) {
+    baseEl.className = "badge badge-pass";
+    baseEl.textContent = "Baseline: Signed (" + (base.signed_by || "Kyoushvi") + ")";
+  } else {
+    baseEl.className = "badge badge-warn";
+    baseEl.textContent = "Baseline: Unsigned";
+  }
+
+  const banners = [];
+  if (!base.signed) {
+    banners.push(
+      '<div class="banner banner-warn">Baseline belum ditandatangani (unsigned). ' +
+      'Setelah disetujui, jalankan <code>python tools\\kyoushvi\\review\\pack.py --sign-baseline --from &lt;pack&gt;</code>.</div>'
+    );
+  }
+  if (base.integrity_errors && base.integrity_errors.length) {
+    banners.push(
+      '<div class="banner banner-fail">Baseline integrity error: ' + esc(base.integrity_errors.join("; ")) + '</div>'
+    );
+  }
+  document.getElementById("bannerSlot").innerHTML = banners.join("");
+
+  document.getElementById("overallApprove").classList.toggle("selected", state.overall === "approved");
+  document.getElementById("overallReject").classList.toggle("selected", state.overall === "rejected");
+}
+
+function renderTabs() {
+  const features = (REPORT.features && REPORT.features.length) ? REPORT.features : ["look"];
+  const wrap = document.getElementById("featureTabs");
+  wrap.innerHTML = "";
+  features.forEach(feat => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const fState = (state.features[feat] && state.features[feat].status) || "pending";
+    const tag = fState === "approved" ? " ✓" : (fState === "rejected" ? " ✗" : "");
+    btn.textContent = feat + tag;
+    if (feat === activeFeature) btn.classList.add("tab-active");
+    btn.onclick = () => { activeFeature = feat; renderAll(); };
+    wrap.appendChild(btn);
+  });
+
+  const cur = state.features[activeFeature] || { status: "pending", note: "" };
+  document.getElementById("featApprove").classList.toggle("selected", cur.status === "approved");
+  document.getElementById("featReject").classList.toggle("selected", cur.status === "rejected");
+  document.getElementById("noteInput").value = cur.note || state.note || "";
+}
+
+function renderCards() {
+  const grid = document.getElementById("cardGrid");
+  const chars = REPORT.characters || [];
+  grid.innerHTML = chars.map(ch => {
+    const pg = ch.pixel_gate || {};
+    const bd = ch.baseline_diff || {};
+    const pb = (ch.playblasts && ch.playblasts[activeFeature]) || "";
+    const chVerdict = state.characters[ch.character] || "pending";
+    const gateClass = pg.passed ? "badge-pass" : "badge-fail";
+    const gateText = pg.passed ? "Gate PASS" : "Gate FAIL";
+    const contactHtml = ch.contact_sheet
+      ? '<img src="' + esc(ch.contact_sheet) + '" alt="' + esc(ch.character) + ' contact sheet" onclick="openLightbox(this.src)">'
+      : '<div class="missing-media">No contact sheet</div>';
+    const pbHtml = pb
+      ? '<video src="' + esc(pb) + '" controls loop muted playsinline preload="metadata"></video>'
+      : '<div class="missing-media">No playblast for ' + esc(activeFeature) + '</div>';
+    const ttHtml = ch.turntable
+      ? '<video src="' + esc(ch.turntable) + '" controls loop muted playsinline preload="metadata"></video>'
+      : '<div class="missing-media">No turntable</div>';
+    return (
+      '<article class="card">' +
+        '<div class="card-head">' +
+          '<span class="card-title">' + esc(ch.character) + ' <span class="meta">(' + esc(ch.game) + ')</span></span>' +
+          '<span class="badge ' + gateClass + '" title="' + esc(pg.reason || "") + '">' + gateText + '</span>' +
+        '</div>' +
+        '<div class="metrics-row">' +
+          '<span class="metric-pill">Black: ' + pct(pg.black_share) + '</span>' +
+          '<span class="metric-pill">Magenta: ' + pct(pg.magenta_share) + '</span>' +
+          '<span class="metric-pill">ΔE2000: ' + num(bd.mean_delta_e, 2) + '</span>' +
+          '<span class="metric-pill">SSIM: ' + num(bd.ssim, 4) + '</span>' +
+        '</div>' +
+        '<div class="contact-wrap">' +
+          '<div class="media-label">Contact sheet (Front · 3/4 · Face) — click to zoom</div>' +
+          contactHtml +
+        '</div>' +
+        '<div class="video-row">' +
+          '<div class="video-box"><div class="media-label">Feature: ' + esc(activeFeature) + ' (3s)</div>' + pbHtml + '</div>' +
+          '<div class="video-box"><div class="media-label">Turntable (3s)</div>' + ttHtml + '</div>' +
+        '</div>' +
+        '<div class="card-actions">' +
+          '<span class="meta">' + esc(pg.passed ? "OK" : (pg.reason || "Pixel gate failed")) + '</span>' +
+          '<div>' +
+            '<button type="button" class="btn-approve ' + (chVerdict === "approved" ? "selected" : "") + '" onclick="setChar(\'' + esc(ch.character) + '\', \'approved\')">Approve</button> ' +
+            '<button type="button" class="btn-reject ' + (chVerdict === "rejected" ? "selected" : "") + '" onclick="setChar(\'' + esc(ch.character) + '\', \'rejected\')">Reject</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }).join("");
+}
+
+function openLightbox(src) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function setChar(name, verdict) {
+  state.characters[name] = verdict;
+  persistDecision(false);
+  renderAll();
+}
+
+function setFeatureVerdict(verdict) {
+  const note = document.getElementById("noteInput").value.trim();
+  state.features[activeFeature] = { status: verdict, note: note };
+  state.note = note;
+  if (verdict === "rejected") state.overall = "rejected";
+  persistDecision(true);
+  renderAll();
+}
+
+function setOverallVerdict(verdict) {
+  state.overall = verdict;
+  state.note = document.getElementById("noteInput").value.trim();
+  persistDecision(true);
+  renderAll();
+}
+
+async function persistDecision(promptDownload) {
+  state.updated_at = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_err) {}
+  const statusEl = document.getElementById("saveStatus");
+  const jsonText = JSON.stringify(state, null, 2) + "\n";
+
+  if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+    try {
+      const resp = await fetch("/api/decision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: jsonText
+      });
+      if (resp.ok) {
+        statusEl.textContent = "Saved decision.json (" + state.overall + ")";
+        return;
+      }
+    } catch (_err) {}
+  }
+
+  if (!promptDownload) {
+    statusEl.textContent = "Updated locally — click Save decision.json to write file";
+    return;
+  }
+
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: "decision.json",
+        types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(jsonText);
+      await writable.close();
+      statusEl.textContent = "Saved decision.json (" + state.overall + ")";
+      return;
+    } catch (_err) {}
+  }
+
+  const blob = new Blob([jsonText], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "decision.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  statusEl.textContent = "Downloaded decision.json (place beside index.html)";
+}
+
+let playingAll = false;
+document.getElementById("playAllBtn").onclick = () => {
+  const videos = Array.from(document.querySelectorAll("video"));
+  playingAll = !playingAll;
+  videos.forEach(v => { if (playingAll) { v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); } });
+  document.getElementById("playAllBtn").textContent = playingAll ? "Pause all" : "Play all 3s";
+};
+document.getElementById("overallApprove").onclick = () => setOverallVerdict("approved");
+document.getElementById("overallReject").onclick = () => setOverallVerdict("rejected");
+document.getElementById("featApprove").onclick = () => setFeatureVerdict("approved");
+document.getElementById("featReject").onclick = () => setFeatureVerdict("rejected");
+document.getElementById("saveJsonBtn").onclick = () => persistDecision(true);
+
+function renderAll() {
+  renderHeader();
+  renderTabs();
+  renderCards();
+}
+renderAll();
+</script>
+</body>
+</html>

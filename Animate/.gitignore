@@ -1,0 +1,21 @@
+setup_wizard.zip
+*_updater_staging/
+__pycache__/
+*.py[cod]
+Wutheringwaves_setup
+AKE SetUp
+RIG - Miyabi_1.03.blend
+chars
+wiggle_bones
+.tmp
+tests/.runtime/
+
+# Kyoushvi fork: run_all.py output (P0-03) and the build stamp release.py writes into zips (P0-01)
+tools/kyoushvi/out/
+setup_wizard/_build.py
+
+# Kyoushvi fork: generated output (E-05 / ENG-16) and the nightly morning reports (E-08)
+/renders/
+/reports/
+.ruff_cache/
+*.blend1

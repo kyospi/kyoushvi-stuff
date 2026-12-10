@@ -1,0 +1,43 @@
+# Author: Kyoushvi (fork of Gacha Setup). License: GPL-3.0-or-later.
+# Lint settings for the Kyoushvi fork only (ROADMAP-10 P0-03, spec docs/kyoushvi/specs/P0-03.md).
+# Upstream's files are not linted, so their warnings never bury the fork's own. Run it through
+# `python tools/kyoushvi/run_all.py --only ruff`, or `ruff check` from this folder.
+
+[tool.ruff]
+target-version = "py313"   # the Python inside Blender 5.2
+line-length = 120
+include = ["setup_wizard/kyoushvi/**/*.py", "tests/kyoushvi/**/*.py", "tools/kyoushvi/**/*.py"]
+extend-exclude = ["tools/kyoushvi/out"]
+
+[tool.ruff.lint]
+# E4/E7/E9 + F: ruff's own defaults (imports, statements, syntax, pyflakes); E501 and W: line length and
+# whitespace; S110/S112: no silent `except ...: pass/continue` (CLAUDE.md, code rule 2); B006: no mutable default.
+select = ["E4", "E7", "E9", "E501", "F", "W", "S110", "S112", "B006"]
+
+[tool.ruff.lint.flake8-bandit]
+check-typed-exception = true   # `except ValueError: pass` hides a failure just as well as a bare except
+
+[tool.ruff.lint.per-file-ignores]
+# Tests keep their long check names on one line.
+"tests/kyoushvi/*.py" = ["E501", "E702", "E741"]
+# Found when ruff was set up (P0-03, 20 Nov 2026), in files other lanes own (ROADMAP-10, lane ownership).
+# Each entry goes when that file's lane fixes it; new findings in these files stay visible under other codes.
+"setup_wizard/kyoushvi/bounce.py" = ["E501"]
+"setup_wizard/kyoushvi/chest_bounce.py" = ["E501"]
+"setup_wizard/kyoushvi/copy_motion.py" = ["E501"]
+"setup_wizard/kyoushvi/face_sliders.py" = ["E501"]
+"setup_wizard/kyoushvi/library_store.py" = ["E501"]
+"setup_wizard/kyoushvi/shader_choice.py" = ["E501"]
+"setup_wizard/kyoushvi/shorts_ready.py" = ["E501"]
+"setup_wizard/kyoushvi/walk_generator.py" = ["E501"]
+"setup_wizard/kyoushvi/lipsync.py" = ["S112"]        # text decoding tries the next encoding, then raises
+"setup_wizard/kyoushvi/texture_search.py" = ["S112"] # an unreadable folder has nothing to lend
+"setup_wizard/kyoushvi/shot_extras.py" = ["S110"]    # RELIABILITY-16: the light update swallows ValueError
+"tests/kyoushvi/f0_2_setup_report_blender.py" = ["S110"]  # the failing step is expected
+"tests/kyoushvi/f1_3_shot_extras_blender.py" = ["F401"]
+"tests/kyoushvi/f2_2_anti_stiff_blender.py" = ["F401"]
+"tests/kyoushvi/f2_5_powered_ragdoll_blender.py" = ["F401"]
+"tests/kyoushvi/r1_revision_blender.py" = ["F401"]
+"tests/kyoushvi/r2_lipsync_blender.py" = ["F401"]
+"tests/kyoushvi/r3_lyrics_blender.py" = ["F401"]
+"tests/kyoushvi/r2_ux_blender.py" = ["F811"]         # two modules imported twice

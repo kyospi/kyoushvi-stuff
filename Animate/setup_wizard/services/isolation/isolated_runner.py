@@ -1,0 +1,527 @@
+import addon_utils
+import bpy
+import importlib
+import json
+import os
+import re
+import sys
+import time
+import traceback
+from contextlib import nullcontext
+from pathlib import Path
+
+GAME_TO_WIZARD = {
+    "GENSHIN_IMPACT": "genshin.setup_wizard_ui",
+    "HONKAI_STAR_RAIL": "honkai_star_rail.setup_wizard_ui",
+    "ZENLESS_ZONE_ZERO": "zenless_zone_zero.setup_wizard_ui",
+    "NEVERNESS_TO_EVERNESS": "neverness_to_everness.setup_wizard_ui",
+    "WUTHERING_WAVES": "wuthering_waves.setup_wizard_ui",
+    "ARKNIGHTS_ENDFIELD": "arknights_endfield.setup_wizard_ui",
+    "PUNISHING_GRAY_RAVEN": "punishing_gray_raven.setup_wizard_ui",
+    "HONKAI_IMPACT_3RD": "honkai_impact_3rd.setup_wizard_ui",
+    "HONKAI_NEXUS_ANIMA": "honkai_nexus_anima.setup_wizard_ui",
+}
+
+
+def load_job():
+    if "--" not in sys.argv:
+        raise RuntimeError("Missing job.json in arguments.")
+    index = sys.argv.index("--")
+    if index + 1 >= len(sys.argv):
+        raise RuntimeError("Path to job.json was not provided.")
+    job_path = Path(sys.argv[index + 1]).resolve()
+    return json.loads(job_path.read_text(encoding="utf-8"))
+
+
+JOB = load_job()
+STATUS_PATH = Path(JOB["status_path"])
+RESULT_PATH = Path(JOB["result_path"])
+
+
+def write_status(state, message="", **extra):
+    payload = {"state": state, "message": message, "time": time.time(), **extra}
+    temp = STATUS_PATH.with_suffix(".tmp")
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(temp, STATUS_PATH)
+    print(f"[GACHA SETUP WORKER] {state}: {message}", flush=True)
+    if "traceback" in extra and extra["traceback"]:
+        print(f"[GACHA SETUP WORKER] Traceback:\n{extra['traceback']}", flush=True)
+
+
+# Kyoushvi fork (F0.2 Setup Report): extra data the final status file carries.
+WORKFLOW_STATE = {"planned": [], "progress": None}
+
+
+def _materials_on_characters(names):
+    """Keep the names of materials the set-up character's meshes actually wear."""
+    import re as _re
+
+    worn = set()
+    for obj in bpy.data.objects:
+        if obj.type == "MESH" and any(m.type == "ARMATURE" for m in obj.modifiers):
+            worn.update(_re.sub(r"\.\d{3}$", "", slot.material.name) for slot in obj.material_slots if slot.material)
+    return [name for name in names if name in worn]
+
+
+def report_extras(with_audit):
+    """Step results, plus an audit of the finished character when the setup succeeded."""
+    from setup_wizard.kyoushvi import setup_report
+
+    from setup_wizard.kyoushvi import texture_search
+
+    progress = WORKFLOW_STATE["progress"] or {"done": [], "failures": []}
+    extras = {
+        "borrowed_textures": texture_search.records(),
+        "materials_without_data": _materials_on_characters(texture_search.materials_without_data()),
+        "steps": setup_report.steps_from_progress(
+            WORKFLOW_STATE["planned"], progress["done"], progress["failures"]
+        )
+    }
+    if with_audit:
+        try:
+            from setup_wizard.import_order import get_active_character_directory
+            from setup_wizard.kyoushvi import setup_audit
+
+            from setup_wizard.kyoushvi import texture_search as _search
+            prepared = _search.prepared_folders()
+            extras["audit"] = setup_audit.collect_audit(
+                prepared[0] if prepared else (JOB.get("character_directory") or get_active_character_directory() or "")
+            )
+        except Exception as exc:
+            # Not swallowed: the report shows it as "the result could not be checked".
+            extras["audit_error"] = repr(exc)
+    return extras
+
+
+def clear_all_objects():
+    """Completely clear temporary Blender scene before registering Gacha Setup."""
+    try:
+        if bpy.context.object and bpy.context.object.mode != "OBJECT":
+            bpy.ops.object.mode_set(mode="OBJECT")
+    except Exception:
+        pass
+
+    for obj in list(bpy.data.objects):
+        try:
+            bpy.data.objects.remove(obj, do_unlink=True)
+        except Exception:
+            pass
+
+    scene = bpy.context.scene
+    for collection in list(scene.collection.children):
+        try:
+            scene.collection.children.unlink(collection)
+        except Exception:
+            pass
+
+    for collection in list(bpy.data.collections):
+        try:
+            if collection.users == 0:
+                bpy.data.collections.remove(collection)
+        except Exception:
+            pass
+
+    for datablocks in (
+        bpy.data.cameras,
+        bpy.data.lights,
+        bpy.data.meshes,
+        bpy.data.curves,
+    ):
+        for datablock in list(datablocks):
+            try:
+                if datablock.users == 0:
+                    datablocks.remove(datablock)
+            except Exception:
+                pass
+
+    try:
+        bpy.data.orphans_purge(
+            do_local_ids=True,
+            do_linked_ids=True,
+            do_recursive=True,
+        )
+    except Exception:
+        pass
+
+    write_status("SCENE_CLEARED", "Temporary scene cleared.")
+
+
+def ensure_gacha_registered():
+    os.environ["GACHA_SETUP_ISOLATED_WORKER"] = "1"
+    addon_parent = JOB.get("gacha_addon_parent", "")
+    module_name = JOB.get("gacha_module", "setup_wizard")
+
+    if addon_parent and addon_parent not in sys.path:
+        sys.path.insert(0, addon_parent)
+
+    write_status("ENABLE_GACHA", "Registering Animate...")
+
+    enabled = False
+    try:
+        is_enabled, _ = addon_utils.check(module_name)
+        if not is_enabled:
+            try:
+                bpy.ops.preferences.addon_enable(module=module_name)
+            except Exception:
+                pass
+        enabled, _ = addon_utils.check(module_name)
+    except Exception:
+        pass
+
+    setup_wizard = importlib.import_module(module_name)
+    if not enabled:
+        try:
+            setup_wizard.register()
+        except Exception as exc:
+            print(f"[GACHA SETUP WORKER] Direct register notice: {exc!r}", flush=True)
+
+    try:
+        wizard = importlib.import_module(module_name + ".genshin_setup_wizard")
+        if hasattr(wizard, "on_register"):
+            wizard.on_register()
+    except Exception as exc:
+        print(f"[GACHA SETUP WORKER] Dependency bootstrap notice: {exc!r}", flush=True)
+
+    detected = tuple(setup_wizard.bl_info.get("version", (0, 0, 0)))
+    write_status(
+        "GACHA_READY",
+        "Animate ready.",
+        gacha_version=".".join(str(x) for x in detected),
+    )
+
+
+def apply_settings():
+    scene = bpy.context.scene
+
+    if hasattr(scene, "game_type_dropdown"):
+        try:
+            scene.game_type_dropdown = JOB["game_type"]
+        except Exception:
+            pass
+
+    if JOB["game_type"] == "ZENLESS_ZONE_ZERO" and hasattr(scene, "zzz_shader_type"):
+        try:
+            scene.zzz_shader_type = JOB.get("zzz_shader_type", "LEGACY")
+        except Exception:
+            pass
+
+    if JOB["game_type"] == "GENSHIN_IMPACT" and hasattr(scene, "gi_shader_type"):
+        from setup_wizard.utils.genshin_shader_selection import default_genshin_shader
+        scene.gi_shader_type = JOB.get("gi_shader_type", default_genshin_shader())
+
+    props = getattr(scene, "character_rigger_props", None)
+    if props is None:
+        return
+
+    values = {
+        "enable_hair_clothes_physics": JOB.get("enable_hair_clothes_physics", False),
+        "enable_hair_dress_physics": JOB.get("enable_hair_clothes_physics", False),
+        "hair_physics_influence": JOB.get("hair_physics_influence", 0.70),
+        "clothes_physics_influence": JOB.get("clothes_physics_influence", 0.40),
+        "disable_rigging": JOB.get("disable_rigging", False),
+    }
+    for name, value in values.items():
+        if hasattr(props, name):
+            try:
+                setattr(props, name, value)
+            except Exception:
+                pass
+
+    # Restore all scalar rigging properties (IK toggles, pole targets, head tracking, etc.)
+    for name, value in JOB.get("rigger_settings", {}).items():
+        if hasattr(props, name):
+            try:
+                setattr(props, name, value)
+            except Exception:
+                pass
+
+    # Safely restore scene lighting properties if present
+    if hasattr(scene, "gi_light_mode"):
+        try:
+            val = str(JOB.get("gi_light_mode", "0"))
+            if val in ('0', '1', '2', '3', '4', '5', '6'):
+                scene.gi_light_mode = val
+        except Exception:
+            pass
+    if hasattr(scene, "gi_lighting_control_type"):
+        try:
+            val = str(JOB.get("gi_lighting_control_type", "PANEL"))
+            if val in ('PANEL', 'THIS_PANEL'):
+                scene.gi_lighting_control_type = val
+        except Exception:
+            pass
+    if hasattr(scene, "zzz_light_mode"):
+        try:
+            val = str(JOB.get("zzz_light_mode", "0"))
+            if val in ('0', '1', '2', '3', '4', '5', '6'):
+                scene.zzz_light_mode = val
+        except Exception:
+            pass
+    if hasattr(scene, "zzz_lighting_control_type"):
+        try:
+            val = str(JOB.get("zzz_lighting_control_type", "PANEL"))
+            if val in ('PANEL', 'THIS_PANEL'):
+                scene.zzz_lighting_control_type = val
+        except Exception:
+            pass
+
+
+def save_and_quit():
+    try:
+        write_status("PACKAGING", "Packaging finished character...")
+        scene = bpy.context.scene
+
+        # Validate result integrity
+        mesh_count = sum(1 for obj in scene.objects if obj.type == "MESH")
+        if not mesh_count:
+            raise RuntimeError("Setup produced no mesh objects.")
+        if not JOB.get("disable_rigging", False) and not any(
+            obj.type == "ARMATURE" and obj.data.get("rig_id") for obj in scene.objects
+        ):
+            raise RuntimeError("Setup produced no generated rig with rig_id.")
+
+        # Capture collections and loose objects in clean original hierarchy
+        top_level_collections = [c.name for c in scene.collection.children]
+        loose_objects = [o.name for o in scene.collection.objects]
+
+        # Repair late-appended shader/rig images too, then freeze native absolute
+        # paths before changing the blend's directory to the worker temp folder.
+        from setup_wizard.utils.texture_utils import prepare_image_paths
+        from setup_wizard.import_order import get_active_character_directory
+        # Kyoushvi fork (F0.4): NTE's bundled shader points at images that are not shipped
+        # with it. Look for them by name in the rip and relink them before paths are frozen.
+        # The folder comes from the texture search, because by now upstream's "active
+        # character directory" points at the rig script folder instead of the character.
+        if JOB.get("game_type") == "NEVERNESS_TO_EVERNESS":
+            from setup_wizard.kyoushvi import texture_search
+            from setup_wizard.utils.texture_utils import is_image_missing_or_invalid
+            for character_folder in texture_search.prepared_folders():
+                wanted = [img.filepath or img.name for img in bpy.data.images if is_image_missing_or_invalid(img)]
+                found = texture_search.resolve_missing_images(character_folder, wanted)
+                print(f"[GACHA SETUP WORKER] Missing images looked up in the rip: {len(wanted)} wanted, "
+                      f"{len(found)} files found", flush=True)
+                prepare_image_paths(character_folder)
+        missing = prepare_image_paths(get_active_character_directory() or JOB.get('character_directory'))
+        if missing:
+            print(f"[GACHA SETUP WORKER] Unresolved texture files: {', '.join(missing)}", flush=True)
+        extras = report_extras(with_audit=True)
+
+        # Only pack textures if the character model was imported from an archive (.zip/.7z)
+        # Normal folders must keep their external file paths without packing.
+        if JOB.get("is_archive", False):
+            write_status(
+                "SAVING",
+                "Packing textures into .blend...",
+                collections=top_level_collections,
+                loose_objects=loose_objects,
+            )
+            try:
+                for img in bpy.data.images:
+                    if img.source in ('FILE', 'SEQUENCE') and not getattr(img, 'packed_file', None):
+                        try:
+                            img.pack()
+                        except Exception as e_p:
+                            print(f"[GACHA SETUP WORKER] Notice packing {img.name}: {e_p}")
+                if hasattr(bpy.ops.file, "pack_all"):
+                    try:
+                        bpy.ops.file.pack_all()
+                    except Exception:
+                        pass
+            except Exception as e_pack:
+                print(f"[GACHA SETUP WORKER] Notice in pack textures: {e_pack}")
+        else:
+            write_status(
+                "SAVING",
+                "Writing temporary .blend...",
+                collections=top_level_collections,
+                loose_objects=loose_objects,
+            )
+
+        bpy.ops.wm.save_as_mainfile(filepath=str(RESULT_PATH), relative_remap=False)
+
+        write_status(
+            "SUCCESS",
+            "Setup completed successfully.",
+            collections=top_level_collections,
+            loose_objects=loose_objects,
+            game_type=JOB.get("game_type", ""),
+            **extras,
+        )
+    except Exception:
+        write_status(
+            "ERROR",
+            "Failed while saving isolated result.",
+            traceback=traceback.format_exc(),
+        )
+    finally:
+        if bpy.app.background:
+            sys.exit(0)
+        else:
+            bpy.app.timers.register(
+                lambda: (bpy.ops.wm.quit_blender(), None)[1],
+                first_interval=0.25,
+            )
+    return None
+
+
+def run_setup():
+    try:
+        apply_settings()
+
+        game = JOB["game_type"]
+        if game not in GAME_TO_WIZARD:
+            raise RuntimeError(f"Unsupported game: {game}")
+
+        from setup_wizard.utils.archive_extractor import is_archive_file, extract_character_archive
+
+        character_dir = os.path.abspath(JOB["character_directory"]) if JOB.get("character_directory") else ""
+        selected_file = os.path.abspath(JOB["selected_model_file"]) if JOB.get("selected_model_file") else ""
+
+        if selected_file and os.path.basename(selected_file).startswith("._"):
+            real_cand = os.path.join(os.path.dirname(selected_file), os.path.basename(selected_file)[2:])
+            if os.path.isfile(real_cand):
+                selected_file = real_cand
+
+        if character_dir and os.path.basename(character_dir).startswith("._"):
+            real_cand = os.path.join(os.path.dirname(character_dir), os.path.basename(character_dir)[2:])
+            if os.path.isdir(real_cand) or os.path.isfile(real_cand):
+                character_dir = real_cand
+
+        if (selected_file and is_archive_file(selected_file)) or (character_dir and is_archive_file(character_dir)):
+            archive_to_extract = selected_file if (selected_file and is_archive_file(selected_file)) else character_dir
+            extracted_folder = os.path.join(os.path.dirname(str(RESULT_PATH)), "extracted_runner")
+            char_dir, m_file = extract_character_archive(archive_to_extract, extracted_folder)
+            character_dir = os.path.abspath(char_dir)
+            selected_file = os.path.abspath(m_file) if m_file else ""
+
+        if not os.path.isdir(character_dir):
+            raise RuntimeError(f"Character directory does not exist: {character_dir}")
+
+        import_order = importlib.import_module(JOB["gacha_module"] + ".import_order")
+        import_order.set_active_character_directory(character_dir)
+
+        if selected_file and not os.path.isabs(selected_file):
+            candidate = os.path.join(character_dir, selected_file)
+            if os.path.isfile(candidate):
+                selected_file = candidate
+            else:
+                selected_file = os.path.abspath(selected_file)
+
+        if selected_file and not os.path.isfile(selected_file):
+            candidate = os.path.join(character_dir, os.path.basename(selected_file))
+            if os.path.isfile(candidate):
+                selected_file = candidate
+            else:
+                raise RuntimeError(f"Selected model file does not exist: {selected_file}")
+
+        config = json.loads(
+            Path(import_order.__file__).with_name("config_ui.json").read_text(encoding="utf-8")
+        )
+        wizard_name = GAME_TO_WIZARD[game]
+        prefix, suffix = wizard_name.split(".", 1)
+        order = config.get("ui_order", {})
+        steps = order.get(wizard_name) or order.get(prefix.upper() + "_OT_" + suffix)
+
+        from setup_wizard.services.isolation.workflow import checked_workflow
+
+        write_status("SETUP_RUNNING", "Running setup pipeline...")
+
+        # Provide a VIEW_3D context override so all steps, operators and third-party addons
+        # (like ExpyKit) have access to valid space_data and areas in headless mode.
+        screens = [bpy.context.screen] if getattr(bpy.context, "screen", None) else []
+        screens.extend([s for s in bpy.data.screens if s not in screens])
+        ov = {}
+        for s in screens:
+            for a in getattr(s, "areas", []):
+                if a.type == "VIEW_3D":
+                    sp = a.spaces.active if a.spaces else None
+                    reg = next((r for r in a.regions if r.type == "WINDOW"), None)
+                    ov = {"screen": s, "area": a}
+                    if sp:
+                        ov["space_data"] = sp
+                    if reg and not bpy.app.background:
+                        ov["region"] = reg
+                    break
+            if ov:
+                break
+
+        override_ctx = (
+            bpy.context.temp_override(**ov)
+            if (ov and hasattr(bpy.context, "temp_override"))
+            else nullcontext()
+        )
+
+        with override_ctx:
+            with checked_workflow(import_order, steps) as progress:
+                WORKFLOW_STATE.update(planned=steps, progress=progress)
+                if selected_file and os.path.isfile(selected_file):
+                    import_op = import_order.ComponentFunctionFactory.create_component_function(
+                        "import_character_model"
+                    )
+                    import_op(
+                        "EXEC_DEFAULT",
+                        filepath=selected_file,
+                        file_directory=character_dir,
+                        next_step_idx=1,
+                        invoker_type="invoke_next_step_ui",
+                        high_level_step_name=GAME_TO_WIZARD[game],
+                        game_type=game,
+                    )
+                else:
+                    import_order.NextStepInvoker().invoke(
+                        0,
+                        "invoke_next_step_ui",
+                        file_path_to_cache=character_dir,
+                        high_level_step_name=GAME_TO_WIZARD[game],
+                        game_type=game,
+                    )
+
+        if bpy.app.background:
+            save_and_quit()
+        else:
+            bpy.app.timers.register(save_and_quit, first_interval=0.75)
+    except Exception:
+        write_status(
+            "ERROR",
+            "Error during setup process.",
+            traceback=traceback.format_exc(),
+            **report_extras(with_audit=False),
+        )
+        if bpy.app.background:
+            sys.exit(1)
+        else:
+            bpy.app.timers.register(
+                lambda: (bpy.ops.wm.quit_blender(), None)[1],
+                first_interval=0.5,
+            )
+    return None
+
+
+def bootstrap():
+    try:
+        clear_all_objects()
+        ensure_gacha_registered()
+        if bpy.app.background:
+            run_setup()
+        else:
+            bpy.app.timers.register(run_setup, first_interval=1.0)
+    except Exception:
+        write_status(
+            "ERROR",
+            "Error initializing isolated setup.",
+            traceback=traceback.format_exc(),
+        )
+        if bpy.app.background:
+            sys.exit(1)
+        else:
+            bpy.app.timers.register(
+                lambda: (bpy.ops.wm.quit_blender(), None)[1],
+                first_interval=0.5,
+            )
+    return None
+
+
+if bpy.app.background:
+    bootstrap()
+else:
+    bpy.app.timers.register(bootstrap, first_interval=0.25)

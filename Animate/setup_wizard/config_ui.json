@@ -1,0 +1,877 @@
+{
+  "ui_order": {
+    "GENSHIN_OT_setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "join_meshes_on_armature",
+      "compositing_node_setup",
+      "post_processing_default_settings"
+    ],
+    "GENSHIN_OT_setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "join_meshes_on_armature",
+      "compositing_node_setup",
+      "post_processing_default_settings"
+    ],
+    "GENSHIN_OT_set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "GENSHIN_OT_set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "GENSHIN_OT_set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data"
+    ],
+    "GENSHIN_OT_finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_final_steps",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "join_meshes_on_armature"
+    ],
+    "HOYOVERSE_OT_set_up_character_rig": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_final_steps",
+      "rig_character"
+    ],
+    "HOYOVERSE_OT_post_processing_compositing_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_final_steps",
+      "compositing_node_setup",
+      "post_processing_default_settings"
+    ],
+    "HONKAI_STAR_RAIL_OT_setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "vertex_paint_face_see_through_effect",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "set_up_armtwist_bone_constraints",
+      "join_meshes_on_armature"
+    ],
+    "HONKAI_STAR_RAIL_OT_setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "vertex_paint_face_see_through_effect",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "set_up_armtwist_bone_constraints",
+      "join_meshes_on_armature"
+    ],
+    "HONKAI_STAR_RAIL_OT_set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "HONKAI_STAR_RAIL_OT_set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "HONKAI_STAR_RAIL_OT_set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data"
+    ],
+    "HONKAI_STAR_RAIL_OT_finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_finish_setup",
+      "fix_transformations",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "vertex_paint_face_see_through_effect",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "set_up_armtwist_bone_constraints",
+      "join_meshes_on_armature"
+    ],
+    "PUNISHING_GRAY_RAVEN_OT_setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data",
+      "fix_transformations",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "set_up_armtwist_bone_constraints",
+      "join_meshes_on_armature",
+      "rig_character",
+      "setup_head_driver",
+      "paint_vertex_colors"
+    ],
+    "PUNISHING_GRAY_RAVEN_OT_setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "fix_transformations",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "set_up_armtwist_bone_constraints",
+      "join_meshes_on_armature",
+      "rig_character",
+      "setup_head_driver",
+      "paint_vertex_colors"
+    ],
+    "PUNISHING_GRAY_RAVEN_OT_set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "PUNISHING_GRAY_RAVEN_OT_set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "PUNISHING_GRAY_RAVEN_OT_set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data"
+    ],
+    "PUNISHING_GRAY_RAVEN_OT_finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_final_steps",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "set_up_armtwist_bone_constraints",
+      "join_meshes_on_armature",
+      "paint_vertex_colors"
+    ],
+    "HONKAI_IMPACT_3RD_OT_setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "join_meshes_on_armature"
+    ],
+    "HONKAI_IMPACT_3RD_OT_setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "join_meshes_on_armature"
+    ],
+    "HONKAI_IMPACT_3RD_OT_set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "HONKAI_IMPACT_3RD_OT_set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "HONKAI_IMPACT_3RD_OT_set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data"
+    ],
+    "HONKAI_IMPACT_3RD_OT_finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_final_steps",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "join_meshes_on_armature"
+    ],
+    "HONKAI_NEXUS_ANIMA_OT_setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "vertex_paint_face_see_through_effect",
+      "delete_specific_objects",
+      "set_up_armtwist_bone_constraints",
+      "hna_apply_material_settings",
+      "compositing_node_setup",
+      "post_processing_default_settings"
+    ],
+    "HONKAI_NEXUS_ANIMA_OT_setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "vertex_paint_face_see_through_effect",
+      "delete_specific_objects",
+      "set_up_armtwist_bone_constraints",
+      "hna_apply_material_settings",
+      "compositing_node_setup",
+      "post_processing_default_settings"
+    ],
+    "HONKAI_NEXUS_ANIMA_OT_set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "HONKAI_NEXUS_ANIMA_OT_set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "hna_apply_material_settings"
+    ],
+    "HONKAI_NEXUS_ANIMA_OT_set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data",
+      "hna_apply_material_settings"
+    ],
+    "HONKAI_NEXUS_ANIMA_OT_finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_final_steps",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "vertex_paint_face_see_through_effect",
+      "delete_specific_objects",
+      "set_up_armtwist_bone_constraints",
+      "hna_apply_material_settings",
+      "compositing_node_setup",
+      "post_processing_default_settings"
+    ],
+    "ZENLESS_ZONE_ZERO_OT_setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data",
+      "fix_transformations",
+      "rig_character",
+      "zzz_setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "rename_collection_and_rig",
+      "move_lighting_panel_to_char_collection"
+    ],
+    "ZENLESS_ZONE_ZERO_OT_setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "fix_transformations",
+      "rig_character",
+      "zzz_setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "rename_collection_and_rig",
+      "move_lighting_panel_to_char_collection"
+    ],
+    "ZENLESS_ZONE_ZERO_OT_set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "ZENLESS_ZONE_ZERO_OT_set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "ZENLESS_ZONE_ZERO_OT_set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data"
+    ],
+    "ZENLESS_ZONE_ZERO_OT_finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_finish_setup",
+      "zzz_setup_head_driver",
+      "set_color_management_to_standard",
+      "rename_shader_materials",
+      "rename_collection_and_rig",
+      "move_lighting_panel_to_char_collection"
+    ],
+    "NEVERNESS_TO_EVERNESS_OT_setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "import_character_textures",
+      "import_materials",
+      "replace_default_materials",
+      "nte_setup_outlines",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "nte_setup_compositor_nodes"
+    ],
+    "NEVERNESS_TO_EVERNESS_OT_setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "import_character_textures",
+      "import_materials",
+      "replace_default_materials",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "nte_setup_compositor_nodes"
+    ],
+    "NEVERNESS_TO_EVERNESS_OT_set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_character_textures",
+      "import_materials",
+      "replace_default_materials"
+    ],
+    "NEVERNESS_TO_EVERNESS_OT_set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "nte_setup_outlines"
+    ],
+    "NEVERNESS_TO_EVERNESS_OT_finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_finish_setup",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "nte_setup_compositor_nodes"
+    ],
+    "neverness_to_everness.setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "import_character_textures",
+      "import_materials",
+      "replace_default_materials",
+      "nte_setup_outlines",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "nte_setup_compositor_nodes"
+    ],
+    "neverness_to_everness.setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "import_character_textures",
+      "import_materials",
+      "replace_default_materials",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "nte_setup_compositor_nodes"
+    ],
+    "neverness_to_everness.set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_character_textures",
+      "import_materials",
+      "replace_default_materials"
+    ],
+    "neverness_to_everness.set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "nte_setup_outlines"
+    ],
+    "neverness_to_everness.finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_finish_setup",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "nte_setup_compositor_nodes"
+    ],
+    "zenless_zone_zero.setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data",
+      "fix_transformations",
+      "rig_character",
+      "zzz_setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "rename_collection_and_rig",
+      "move_lighting_panel_to_char_collection"
+    ],
+    "zenless_zone_zero.setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "fix_transformations",
+      "rig_character",
+      "zzz_setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "rename_collection_and_rig",
+      "move_lighting_panel_to_char_collection"
+    ],
+    "zenless_zone_zero.set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "zenless_zone_zero.set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "zenless_zone_zero.set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data"
+    ],
+    "zenless_zone_zero.finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_finish_setup",
+      "zzz_setup_head_driver",
+      "set_color_management_to_standard",
+      "rename_shader_materials",
+      "rename_collection_and_rig",
+      "move_lighting_panel_to_char_collection"
+    ],
+    "genshin.setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "join_meshes_on_armature",
+      "compositing_node_setup",
+      "post_processing_default_settings"
+    ],
+    "genshin.setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "join_meshes_on_armature",
+      "compositing_node_setup",
+      "post_processing_default_settings"
+    ],
+    "genshin.set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "genshin.set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "genshin.set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data"
+    ],
+    "genshin.finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_final_steps",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "join_meshes_on_armature"
+    ],
+    "honkai_star_rail.setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "vertex_paint_face_see_through_effect",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "set_up_armtwist_bone_constraints",
+      "join_meshes_on_armature"
+    ],
+    "honkai_star_rail.setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "fix_transformations",
+      "rig_character",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "vertex_paint_face_see_through_effect",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "set_up_armtwist_bone_constraints",
+      "join_meshes_on_armature"
+    ],
+    "honkai_star_rail.set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "honkai_star_rail.set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "honkai_star_rail.set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "import_outline_lightmaps",
+      "import_material_data"
+    ],
+    "honkai_star_rail.finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_finish_setup",
+      "fix_transformations",
+      "setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "vertex_paint_face_see_through_effect",
+      "delete_specific_objects",
+      "rename_shader_materials",
+      "set_up_armtwist_bone_constraints",
+      "join_meshes_on_armature"
+    ],
+    "WUTHERING_WAVES_OT_setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "rig_character",
+      "wuwa_setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "wuwa_finish_setup"
+    ],
+    "WUTHERING_WAVES_OT_setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "rig_character",
+      "wuwa_setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "wuwa_finish_setup"
+    ],
+    "WUTHERING_WAVES_OT_set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "WUTHERING_WAVES_OT_set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "WUTHERING_WAVES_OT_set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes"
+    ],
+    "WUTHERING_WAVES_OT_finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_finish_setup",
+      "wuwa_setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "wuwa_finish_setup"
+    ],
+    "wuthering_waves.setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "import_outlines",
+      "setup_geometry_nodes",
+      "rig_character",
+      "wuwa_setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "wuwa_finish_setup"
+    ],
+    "wuthering_waves.setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "rig_character",
+      "wuwa_setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "wuwa_finish_setup"
+    ],
+    "wuthering_waves.set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "wuthering_waves.set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "wuthering_waves.set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "import_outlines",
+      "setup_geometry_nodes"
+    ],
+    "wuthering_waves.finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_finish_setup",
+      "wuwa_setup_head_driver",
+      "set_color_management_to_standard",
+      "set_up_screen_space_reflections",
+      "wuwa_finish_setup"
+    ],
+    "ARKNIGHTS_ENDFIELD_OT_setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "ake_setup_outlines",
+      "rig_character",
+      "ake_setup_compositor_nodes",
+      "ake_finish_setup"
+    ],
+    "ARKNIGHTS_ENDFIELD_OT_setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "rig_character",
+      "ake_setup_compositor_nodes",
+      "ake_finish_setup"
+    ],
+    "ARKNIGHTS_ENDFIELD_OT_set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "ARKNIGHTS_ENDFIELD_OT_set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "ARKNIGHTS_ENDFIELD_OT_set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "ake_setup_outlines"
+    ],
+    "ARKNIGHTS_ENDFIELD_OT_finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_finish_setup",
+      "ake_setup_compositor_nodes",
+      "ake_finish_setup"
+    ],
+    "arknights_endfield.setup_wizard_ui": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "ake_setup_outlines",
+      "rig_character",
+      "ake_setup_compositor_nodes",
+      "ake_finish_setup"
+    ],
+    "arknights_endfield.setup_wizard_ui_no_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_setup_wizard_ui",
+      "import_character_model",
+      "delete_empties",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures",
+      "rig_character",
+      "ake_setup_compositor_nodes",
+      "ake_finish_setup"
+    ],
+    "arknights_endfield.set_up_character": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_character",
+      "import_character_model",
+      "delete_empties"
+    ],
+    "arknights_endfield.set_up_materials": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_materials",
+      "import_materials",
+      "replace_default_materials",
+      "import_character_textures"
+    ],
+    "arknights_endfield.set_up_outlines": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_set_up_outlines",
+      "ake_setup_outlines"
+    ],
+    "arknights_endfield.finish_setup": [
+      "IMPORTANT_PLACEHOLDER_VALUE_KEEP_INDEX_ABOVE_0_finish_setup",
+      "ake_setup_compositor_nodes",
+      "ake_finish_setup"
+    ]
+  }
+}

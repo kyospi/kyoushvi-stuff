@@ -1,0 +1,128 @@
+---
+title: Utilidades
+description: Herramientas útiles, guías, tutoriales y recursos de la comunidad para trabajar con personajes, cámaras y shaders en Blender.
+---
+
+import { Image } from 'astro:assets';
+import vmdMotionImg from '../../../assets/content/utilities/vmd_motion.png';
+import eyeThroughHair1 from '../../../assets/content/utilities/eye-through-hair1.mp4';
+import eyeThroughHair2 from '../../../assets/content/utilities/eye-through-hair2.mp4';
+import hairShadowImg from '../../../assets/content/utilities/hair-shadow.png';
+
+## Jideeh's Camera
+
+### Cómo usar
+
+- **Esquinas L Amarillas / AIM**: Es escalable. La cámara sigue este widget para apuntar. Si se escala, se ajustará el FOV.
+- **Círculo Naranja / FOCUS**: Controla la profundidad de campo: dónde o qué tan cerca/lejos debe enfocar la cámara.
+- **Círculo Púrpura / PIVOT**: Controla dónde debe orbitar la cámara.
+- **Línea Curva Amarilla / FREQ**: Controla la frecuencia de la vibración (shake).
+- **Control Deslizante Vertical Amarillo / SHAKE_Y**: Controla la intensidad de la vibración en el eje Y.
+- **Control Deslizante Horizontal Amarillo / SHAKE_X**: Controla la intensidad de la vibración en el eje X.
+- **El que tiene el widget F / DOF**: Un interruptor para activar/desactivar la profundidad de campo.
+- **ROOT**: Controlador Maestro de la cámara.
+- **CAM (detrás de la cámara)**: Actúa como estabilizador de cámara. Puedes mover la cámara sin cambiar hacia dónde está apuntando.
+
+### Video de Referencia
+
+<div class="video-container">
+  <iframe loading="lazy"
+    src="https://www.youtube-nocookie.com/embed/uU-YNxzpVE8"
+    title="Referencia de la Cámara de Jideeh"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+
+---
+
+## Ojos a Través del Cabello
+
+Hace que los ojos y las cejas del personaje sean visibles a través de la geometría del cabello.
+
+### Automático:
+
+<video loop muted playsinline controls preload="none" style="width: 100%; border-radius: var(--sl-border-radius-md, 8px); margin: 1rem 0;">
+  <source src={eyeThroughHair1} type="video/mp4" />
+</video>
+
+### Cómo controlar la opacidad:
+
+<video loop muted playsinline controls preload="none" style="width: 100%; border-radius: var(--sl-border-radius-md, 8px); margin: 1rem 0;">
+  <source src={eyeThroughHair2} type="video/mp4" />
+</video>
+
+### Manual
+
+Para quienes necesitan configurarlo manualmente o desean comprender paso a paso cómo funcionan los pases Shader to RGB y AOV:
+
+<div class="video-container">
+  <iframe loading="lazy"
+    src="https://www.youtube-nocookie.com/embed/ZEjIt1ubZKU"
+    title="How to see the eyes through the hair [Blender 5.2] - Blender Tutorial"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+
+---
+
+## Hair Shadows
+
+:::caution[Experimental]
+Esta función es experimental y puede producir resultados inesperados.
+
+**Hair Shadows no se puede usar al mismo tiempo que See Eye Through.**
+:::
+
+Añade sombras del cabello sobre el rostro del personaje en Blender 5.2 o posterior.
+
+1. En **Modo Objeto**, selecciona una malla del personaje o su armadura. El personaje necesita materiales llamados Face y Hair o Bangs para identificar el rostro y el cabello.
+2. En **Gacha Setup → Utilities**, pulsa **Hair Shadows**.
+3. Abre el **Compositor** y selecciona el grupo **Hair Shadows** del personaje. Ajusta **Offset X** y **Offset Y** para colocar la sombra, **Shadow Tint** para su color y **Strength** para su intensidad.
+
+<Image src={hairShadowImg} alt="Grupo de Hair Shadows en el compositor y efecto en el rostro" loading="lazy" />
+
+La herramienta activa el compositor del visor automáticamente. Comprueba el resultado en el sombreado renderizado o en un render. Si ejecutas la herramienta otra vez sobre el mismo personaje, se actualiza su efecto existente.
+
+---
+
+## Apply VMD Motion
+
+:::caution[MMD Tools requerido]
+Necesitas tener instalado el addon **MMD Tools** en Blender para importar VMD Motion.
+:::
+
+1. Selecciona la armadura del personaje.
+2. Pulsa **Gacha Setup → Utilities → Apply VMD Motion** y selecciona tu archivo `.vmd`.
+
+   <Image src={vmdMotionImg} alt="Selección del VMD motion y opciones de importación" loading="lazy" />
+
+3. Ajusta las opciones de arriba a la derecha si es necesario y confirma con **Apply VMD Motion**.
+
+:::caution
+El proceso puede tardar un poco, especialmente al importar expresiones faciales. Espera a que termine.
+:::
+
+---
+
+## Tutoriales y Guías
+
+### Movimiento de Cabello y Ropa (Damped Track)
+
+Gracias a este video pude implementar el sistema de físicas para este add-on.
+
+<div class="video-container">
+  <iframe loading="lazy"
+    src="https://www.youtube-nocookie.com/embed/tQV_wPQ8rBk"
+    title="Movimiento de cabello/ropa - Damped Track"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>

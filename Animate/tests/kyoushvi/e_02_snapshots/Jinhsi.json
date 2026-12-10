@@ -1,0 +1,261 @@
+{
+ "blink": [
+  "E_Close"
+ ],
+ "body_colliders": [
+  "DEF-Pelvis",
+  "DEF-Spine",
+  "DEF-Spine1",
+  "DEF-Spine2",
+  "DEF-forearm.L",
+  "DEF-forearm.L.001",
+  "DEF-forearm.R",
+  "DEF-forearm.R.001",
+  "DEF-head",
+  "DEF-neck",
+  "DEF-shin.L",
+  "DEF-shin.L.001",
+  "DEF-shin.R",
+  "DEF-shin.R.001",
+  "DEF-thigh.L",
+  "DEF-thigh.L.001",
+  "DEF-thigh.R",
+  "DEF-thigh.R.001",
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.L.001",
+  "DEF-upper_arm.R",
+  "DEF-upper_arm.R.001"
+ ],
+ "categories": {
+  "BROWS": 10,
+  "EYES": 34,
+  "MOUTH": 32,
+  "OTHER": 32
+ },
+ "chest": [
+  "breast.L",
+  "breast.R"
+ ],
+ "clothes": {
+  "bones": [
+   "ORG-Bone_Piao001_L",
+   "ORG-Bone_Piao002_L",
+   "ORG-Bone_Piao003_L",
+   "ORG-Bone_Piao005_L",
+   "ORG-Bone_Piao006_L",
+   "ORG-Bone_Piao007_L",
+   "ORG-Bone_Piao009_L",
+   "ORG-Bone_Piao011_L",
+   "ORG-Bone_Piao012_L",
+   "ORG-Bone_Piao013_L",
+   "ORG-Bone_Piao014_L",
+   "ORG-Bone_Piao017_L",
+   "ORG-Bone_Piao018_L",
+   "ORG-Bone_Piao019_L",
+   "ORG-Bone_Piao020_L",
+   "ORG-Bone_Piao021_L",
+   "ORG-Bone_Piao024_R",
+   "ORG-Bone_Piao025_R",
+   "ORG-Bone_Piao026_R",
+   "ORG-Bone_Piao028_R",
+   "ORG-Bone_Piao029_R",
+   "ORG-Bone_Piao030_R",
+   "ORG-Bone_Piao032_R",
+   "ORG-Bone_Piao040_R",
+   "ORG-Bone_Piao041_R",
+   "ORG-Bone_Piao042_R",
+   "ORG-Bone_Piao043_R",
+   "ORG-Bone_Piao044_R",
+   "ORG-Bone_Piao047_R",
+   "ORG-Bone_Piao048_R",
+   "ORG-Bone_Piao050_R",
+   "ORG-Bone_Piao051_R",
+   "ORG-Bone_Piao053_M",
+   "ORG-Bone_Piao054_M",
+   "ORG-Bone_Piao055_M",
+   "ORG-Bone_Piao056_M",
+   "ORG-Bone_Skirt001_L",
+   "ORG-Bone_Skirt002_L",
+   "ORG-Bone_Skirt003_L",
+   "ORG-Bone_Skirt004_L",
+   "ORG-Bone_Skirt007_R",
+   "ORG-Bone_Skirt008_R",
+   "ORG-Bone_Skirt009_R",
+   "ORG-Bone_Skirt010_R",
+   "ORG-Bone_Skirt013_L",
+   "ORG-Bone_Skirt014_L",
+   "ORG-Bone_Skirt015_L",
+   "ORG-Bone_Skirt016_L",
+   "ORG-Bone_Skirt019_R",
+   "ORG-Bone_Skirt020_R",
+   "ORG-Bone_Skirt021_R",
+   "ORG-Bone_Skirt022_R",
+   "ORG-Bone_Skirt024_R",
+   "ORG-Bone_Skirt026_L",
+   "ORG-Bone_Skirt027_L",
+   "ORG-Bone_Skirt028_L",
+   "ORG-Bone_Skirt029_L",
+   "ORG-Bone_Skirt032_R",
+   "ORG-Bone_Skirt033_R",
+   "ORG-Bone_Skirt034_R",
+   "ORG-Bone_Skirt035_R"
+  ],
+  "chains": 18,
+  "not_swinging": []
+ },
+ "expressions": {
+  "ANGRY": [
+   "M_Anger"
+  ],
+  "BLINK": [
+   "E_Close"
+  ],
+  "BROW_ANGRY": [
+   "B_Anger"
+  ],
+  "BROW_DOWN": [
+   "B_Down_Add"
+  ],
+  "BROW_HAPPY": [
+   "B_Happy"
+  ],
+  "BROW_SAD": [
+   "B_Sad"
+  ],
+  "BROW_UP": [
+   "B_Up_Add"
+  ],
+  "EYES_ANGRY": [
+   "E_Anger"
+  ],
+  "EYES_HALF": [
+   "E_Insipid"
+  ],
+  "EYES_HAPPY": [
+   "E_Smile_L",
+   "E_Smile_R"
+  ],
+  "EYES_SAD": [
+   "E_Sad"
+  ],
+  "EYES_WIDE": [
+   "E_Stare"
+  ],
+  "GRIN": [
+   "M_Laugh"
+  ],
+  "LOOK_DOWN": [
+   "Pupil_Down"
+  ],
+  "LOOK_LEFT": [
+   "Pupil_L"
+  ],
+  "LOOK_RIGHT": [
+   "Pupil_R"
+  ],
+  "LOOK_UP": [
+   "Pupil_Up"
+  ],
+  "MOUTH_SURPRISED": [
+   "M_Scared"
+  ],
+  "SAD": [
+   "M_Ennui_L",
+   "M_Ennui_R"
+  ],
+  "SMILE": [
+   "M_Smile_L",
+   "M_Smile_R"
+  ],
+  "SMIRK": [
+   "M_Smile_L"
+  ],
+  "WINK_L": [
+   "E_Close.L"
+  ],
+  "WINK_R": [
+   "E_Close.R"
+  ]
+ },
+ "eye_control": "EyeTracker",
+ "eye_points": [
+  "Eye.L",
+  "Eye.R"
+ ],
+ "eyeballs": [],
+ "face_keys": 108,
+ "fingers": {
+  "L": [
+   "thumb",
+   "index",
+   "middle",
+   "ring",
+   "pinky"
+  ],
+  "R": [
+   "thumb",
+   "index",
+   "middle",
+   "ring",
+   "pinky"
+  ]
+ },
+ "game": "WUTHERING_WAVES",
+ "hair": {
+  "bones": [
+   "ORG-Bone_Hair001_L",
+   "ORG-Bone_Hair002_L",
+   "ORG-Bone_Hair003_L",
+   "ORG-Bone_Hair005_R",
+   "ORG-Bone_Hair006_R",
+   "ORG-Bone_Hair007_R",
+   "ORG-Bone_Hair009_L",
+   "ORG-Bone_Hair010_L",
+   "ORG-Bone_Hair011_L",
+   "ORG-Bone_Hair012_L",
+   "ORG-Bone_Hair013_L",
+   "ORG-Bone_Hair015_L",
+   "ORG-Bone_Hair016_L",
+   "ORG-Bone_Hair017_L",
+   "ORG-Bone_Hair019_R",
+   "ORG-Bone_Hair020_R",
+   "ORG-Bone_Hair021_R",
+   "ORG-Bone_Hair022_R",
+   "ORG-Bone_Hair023_R",
+   "ORG-Bone_Hair025_R",
+   "ORG-Bone_Hair026_R",
+   "ORG-Bone_Hair027_R",
+   "ORG-Bone_Hair029_M",
+   "ORG-Bone_Hair030_M",
+   "ORG-Bone_Hair031_M",
+   "ORG-Bone_Hair033_L",
+   "ORG-Bone_Hair034_L",
+   "ORG-Bone_Hair035_L",
+   "ORG-Bone_Hair037_R",
+   "ORG-Bone_Hair038_R",
+   "ORG-Bone_Hair039_R",
+   "ORG-MarkCase",
+   "plate-settings"
+  ],
+  "chains": 9,
+  "not_swinging": []
+ },
+ "mouth": {
+  "A": "A",
+  "E": "E",
+  "I": "I",
+  "O": "O",
+  "OPEN": "A",
+  "U": "U"
+ },
+ "mouth_shapes": [
+  "A",
+  "E",
+  "I",
+  "O",
+  "U"
+ ],
+ "other_chained": 230,
+ "slider_holder": "head",
+ "unsafe_keys": []
+}

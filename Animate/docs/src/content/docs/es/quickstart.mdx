@@ -1,0 +1,54 @@
+---
+title: Guía Rápida
+description: Comienza con Gacha Setup en minutos. Descarga, instala y configura tu primer personaje en Blender.
+---
+
+import QuickstartCards from '../../../components/QuickstartCards.astro';
+import { Image } from 'astro:assets';
+import entireSetupImg from '../../../assets/content/overview/entire_setup.png';
+import selectGameImg from '../../../assets/content/overview/select_game.png';
+import selectCharacter from '../../../assets/content/overview/select-character.png';
+import characterEscene from '../../../assets/content/overview/character-escene.png';
+
+## Pasos de Instalación
+
+1. Descarga la versión más reciente `Gacha_Setup-<versión>.zip` desde el [último lanzamiento de GitHub](https://github.com/PaoloESAN/gacha-setup/releases/latest).
+2. Abre Blender 5.2 (recomendado) o Blender/Goo Engine 4.1+. En versiones anteriores a 4.5, instala primero BetterFBX.
+3. Arrastra y suelta el archivo `.zip` descargado dentro de la ventana de Blender.
+4. Marca la casilla **Enable Add-on** y presiona **OK** para confirmar.
+5. Si no se instala automáticamente, abre **Edit > Preferences > Add-ons**, presiona **Install from Disk...**, selecciona el archivo `.zip` y activa la casilla del add-on.
+
+## Configurar Personaje
+
+1. Presiona `N` en la Vista 3D para abrir el panel lateral **Character Setup Wizard**.
+
+<Image src={entireSetupImg} alt="Panel principal del Character Setup Wizard" loading="eager" />
+
+2. Selecciona tu juego.
+
+<Image src={selectGameImg} alt="Menú desplegable para seleccionar juego" loading="lazy" />
+
+3. Haz clic en **Run Entire Setup**.
+
+4. Selecciona la [carpeta del personaje](/es/character-models/) y haz clic en **Select Character Folder** (o selecciona su archivo `.zip` / `.7z`).
+
+<Image src={selectCharacter} alt="Select Character Folder" loading="lazy" />
+
+5. Espera unos segundos y tendrás a tu personaje listo en la escena.
+
+<Image src={characterEscene} alt="Personaje listo en la escena (Setup completed successfully)" loading="lazy" />
+
+---
+
+## Información Adicional
+
+<QuickstartCards>
+  <a href="/es/character-settings/" class="quickstart-card">
+    <p class="link-title">Character Settings</p>
+    <p class="link-desc">Presets de iluminación, objeto direct-light, fresnel, contornos y físicas.</p>
+  </a>
+  <a href="/es/rigging/" class="quickstart-card">
+    <p class="link-title">Rigging</p>
+    <p class="link-desc">Paneles de control facial 3D, face rigs, capas del rig y cogs maestros de movimiento.</p>
+  </a>
+</QuickstartCards>

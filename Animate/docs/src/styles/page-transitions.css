@@ -1,0 +1,40 @@
+header,
+.sidebar-content,
+starlight-toc,
+mobile-starlight-toc {
+  view-transition-name: none !important;
+}
+
+main {
+  view-transition-name: starlight-main-content;
+}
+
+::view-transition-old(starlight-main-content) {
+  animation: 30ms ease-out both page-fade-out;
+}
+
+::view-transition-new(starlight-main-content) {
+  animation: 70ms ease-out 30ms both page-enter;
+}
+
+@keyframes page-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

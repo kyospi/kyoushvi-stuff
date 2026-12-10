@@ -1,0 +1,290 @@
+{
+ "blink": [
+  "Blink"
+ ],
+ "body_colliders": [
+  "DEF-breast.L",
+  "DEF-breast.R",
+  "DEF-forearm.L",
+  "DEF-forearm.L.001",
+  "DEF-forearm.R",
+  "DEF-forearm.R.001",
+  "DEF-pelvis.L",
+  "DEF-pelvis.R",
+  "DEF-shin.L",
+  "DEF-shin.L.001",
+  "DEF-shin.R",
+  "DEF-shin.R.001",
+  "DEF-spine",
+  "DEF-spine.001",
+  "DEF-spine.002",
+  "DEF-spine.003",
+  "DEF-spine.004",
+  "DEF-spine.005",
+  "DEF-spine.006",
+  "DEF-thigh.L",
+  "DEF-thigh.L.001",
+  "DEF-thigh.R",
+  "DEF-thigh.R.001",
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.L.001",
+  "DEF-upper_arm.R",
+  "DEF-upper_arm.R.001"
+ ],
+ "categories": {
+  "BROWS": 76,
+  "EYES": 91,
+  "MOUTH": 68,
+  "OTHER": 0
+ },
+ "chest": [
+  "breast.L",
+  "breast.R"
+ ],
+ "clothes": {
+  "bones": [
+   "clotch_piaodai__a_01_jnt.L",
+   "clotch_piaodai__a_01_jnt.R",
+   "clotch_piaodai__a_02_jnt.L",
+   "clotch_piaodai__a_02_jnt.R",
+   "clotch_piaodai__a_03_jnt_Nub.L",
+   "clotch_piaodai__a_03_jnt_Nub.R",
+   "piaodai_R_a_01_jnt",
+   "piaodai_R_a_02_jnt",
+   "piaodai_R_a_03_jnt",
+   "piaodai_R_a_04_jnt",
+   "piaodai_R_a_05_jnt_Nub",
+   "tail_M_01_jnt",
+   "tail_M_02_jnt",
+   "tail_M_03_jnt",
+   "tail_M_04_jnt",
+   "tail_M_05_jnt",
+   "tail_M_06_jnt",
+   "tail_M_07_jnt",
+   "tail_M_08_jnt",
+   "tail_M_09_jnt",
+   "tail_M_10_jnt_Nub",
+   "xiuko__01_jnt.L",
+   "xiuko__01_jnt.R",
+   "xiuzhang__a_1_jnt.L",
+   "xiuzhang__a_1_jnt.R",
+   "xiuzhang__a_2_jnt_Nub.L",
+   "xiuzhang__a_2_jnt_Nub.R",
+   "xiuzhang__b_1_jnt.L",
+   "xiuzhang__b_1_jnt.R",
+   "xiuzhang__b_2_jnt_Nub.L",
+   "xiuzhang__b_2_jnt_Nub.R",
+   "xiuzhang__c_1_jnt.L",
+   "xiuzhang__c_1_jnt.R",
+   "xiuzhang__c_2_jnt_Nub.L",
+   "xiuzhang__c_2_jnt_Nub.R",
+   "xiuzi__01_jnt.L",
+   "xiuzi__01_jnt.R",
+   "xiuzi__02_jnt.L",
+   "xiuzi__02_jnt.R",
+   "xiuzi__03_jnt.L",
+   "xiuzi__03_jnt.R",
+   "xiuzi__04_jnt.L",
+   "xiuzi__04_jnt.R"
+  ],
+  "chains": 20,
+  "not_swinging": []
+ },
+ "expressions": {
+  "ANGRY": [
+   "mouth_angry_m"
+  ],
+  "BLINK": [
+   "Blink"
+  ],
+  "BROW_ANGRY": [
+   "brow_angry_m_L",
+   "brow_angry_m_R"
+  ],
+  "BROW_DOWN": [
+   "brow_offset_d_L",
+   "brow_offset_d_R"
+  ],
+  "BROW_HAPPY": [
+   "brow_happy_m_L",
+   "brow_happy_m_R"
+  ],
+  "BROW_SAD": [
+   "brow_sad_m_L",
+   "brow_sad_m_R"
+  ],
+  "BROW_UP": [
+   "brow_offset_u_L",
+   "brow_offset_u_R"
+  ],
+  "EYES_ANGRY": [
+   "eye_angry_m_L",
+   "eye_angry_m_R"
+  ],
+  "EYES_HALF": [
+   "eye_disdain_a_L",
+   "eye_disdain_a_R"
+  ],
+  "EYES_HAPPY": [
+   "eye_happysquint_a_L",
+   "eye_happysquint_a_R"
+  ],
+  "EYES_SAD": [
+   "eye_sad_m_L",
+   "eye_sad_m_R"
+  ],
+  "EYES_WIDE": [
+   "eye_surprised_l_L",
+   "eye_surprised_l_R"
+  ],
+  "GRIN": [
+   "mouth_laugh_a"
+  ],
+  "LOOK_DOWN": [
+   "eye_offset_d_L",
+   "eye_offset_d_R"
+  ],
+  "LOOK_LEFT": [
+   "eye_offset_l_L",
+   "eye_offset_l_R"
+  ],
+  "LOOK_RIGHT": [
+   "eye_offset_r_L",
+   "eye_offset_r_R"
+  ],
+  "LOOK_UP": [
+   "eye_offset_u_L",
+   "eye_offset_u_R"
+  ],
+  "MOUTH_SURPRISED": [
+   "mouth_surprised_l_a"
+  ],
+  "POUT": [
+   "mouth_tsundere_a"
+  ],
+  "SAD": [
+   "mouth_sad_m"
+  ],
+  "SMILE": [
+   "mouth_happy_m"
+  ],
+  "SMIRK": [
+   "mouth_confidence_a"
+  ],
+  "WINK_L": [
+   "Blink_L"
+  ],
+  "WINK_R": [
+   "Blink_R"
+  ]
+ },
+ "eye_control": "Eye-Track-Master",
+ "eye_points": [
+  "ORG-eye.L",
+  "ORG-eye.R"
+ ],
+ "eyeballs": [
+  "ORG-eye.L",
+  "ORG-eye.R"
+ ],
+ "face_keys": 235,
+ "fingers": {
+  "L": [
+   "thumb",
+   "index",
+   "middle",
+   "ring",
+   "pinky"
+  ],
+  "R": [
+   "thumb",
+   "index",
+   "middle",
+   "ring",
+   "pinky"
+  ]
+ },
+ "game": "ARKNIGHTS_ENDFIELD",
+ "hair": {
+  "bones": [
+   "hair_bingfa__a_01_jnt.L",
+   "hair_bingfa__a_01_jnt.R",
+   "hair_bingfa__a_02_jnt.L",
+   "hair_bingfa__a_02_jnt.R",
+   "hair_bingfa__a_03_jnt.L",
+   "hair_bingfa__a_03_jnt.R",
+   "hair_bingfa__a_04_jnt_Nub.L",
+   "hair_bingfa__a_04_jnt_Nub.R",
+   "hair_bingfa__b_01_jnt.L",
+   "hair_bingfa__b_01_jnt.R",
+   "hair_bingfa__b_02_jnt.L",
+   "hair_bingfa__b_02_jnt.R",
+   "hair_bingfa__b_03_jnt.L",
+   "hair_bingfa__b_03_jnt.R",
+   "hair_bingfa__b_04_jnt.L",
+   "hair_bingfa__b_04_jnt.R",
+   "hair_bingfa__b_05_jnt.L",
+   "hair_bingfa__b_05_jnt.R",
+   "hair_bingfa__b_06_jnt_Nub.L",
+   "hair_bingfa__b_06_jnt_Nub.R",
+   "hair_jinqiko__a_01_jnt.L",
+   "hair_jinqiko__a_01_jnt.R",
+   "hair_jinqiko__a_02_jnt.L",
+   "hair_jinqiko__a_02_jnt.R",
+   "hair_jinqiko__a_03_jnt.L",
+   "hair_jinqiko__a_03_jnt.R",
+   "hair_jinqiko__a_04_jnt_Nub.L",
+   "hair_jinqiko__a_04_jnt_Nub.R",
+   "hair_jinqiko__b_01_jnt.L",
+   "hair_jinqiko__b_01_jnt.R",
+   "hair_jinqiko__b_02_jnt.L",
+   "hair_jinqiko__b_02_jnt.R",
+   "hair_jinqiko__b_03_jnt_Nub.L",
+   "hair_jinqiko__b_03_jnt_Nub.R",
+   "hair_liuhai_M_a_01_jnt",
+   "hair_liuhai_M_a_02_jnt",
+   "hair_liuhai_M_a_03_jnt",
+   "hair_liuhai_M_a_04_jnt_Nub",
+   "hair_liuhai__a_01_jnt.L",
+   "hair_liuhai__a_01_jnt.R",
+   "hair_liuhai__a_02_jnt.L",
+   "hair_liuhai__a_02_jnt.R",
+   "hair_liuhai__a_03_jnt.L",
+   "hair_liuhai__a_03_jnt.R",
+   "hair_liuhai__a_04_jnt_Nub.L",
+   "hair_liuhai__a_04_jnt_Nub.R",
+   "hair_mawei__a_02_jnt.L",
+   "hair_mawei__a_02_jnt.R",
+   "hair_mawei__a_03_jnt.L",
+   "hair_mawei__a_03_jnt.R",
+   "hair_mawei__a_04_jnt.L",
+   "hair_mawei__a_04_jnt.R",
+   "hair_mawei__a_05_jnt.L",
+   "hair_mawei__a_05_jnt.R",
+   "hair_mawei__a_06_jnt.L",
+   "hair_mawei__a_06_jnt.R",
+   "hair_mawei__a_07_jnt.L",
+   "hair_mawei__a_07_jnt.R"
+  ],
+  "chains": 13,
+  "not_swinging": []
+ },
+ "mouth": {
+  "A": "A",
+  "E": "E",
+  "I": "I",
+  "O": "O",
+  "OPEN": "A",
+  "U": "U"
+ },
+ "mouth_shapes": [
+  "A",
+  "E",
+  "I",
+  "O",
+  "U"
+ ],
+ "other_chained": 353,
+ "slider_holder": "head",
+ "unsafe_keys": []
+}
